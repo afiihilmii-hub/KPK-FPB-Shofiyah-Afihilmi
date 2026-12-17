@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Petualangan KPK & FPB</title>
+<meta name="claude:search" content="Game edukasi matematika bertema pelayaran untuk belajar faktor, kelipatan, FPB, dan KPK. Ada materi bergambar, kuis soal acak, soal cerita, poin dan bintang, serta kalkulator langkah demi langkah. Mirip game kuis belajar untuk anak SD.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:#e9f5ff;--card:#fff;--ink:#0b2540;--mut:#476580;--line:#9fd3e6;--gold:#f6b72c;--onGold:#1b1400;--teal:#0f9d94;--good:#168a52;--bad:#d93a40;--chip:#dff1fb;--hl:#ffe08a;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#081a2e;--card:#112d4e;--ink:#f3f7fb;--mut:#a9c0d6;--line:#1f8f95;--chip:#1b4468;--hl:#8a6a12;--good:#4cd38a;--bad:#ff7a7f;--teal:#2dd4c8}}
+:root[data-theme="dark"]{--bg:#081a2e;--card:#112d4e;--ink:#f3f7fb;--mut:#a9c0d6;--line:#1f8f95;--chip:#1b4468;--hl:#8a6a12;--good:#4cd38a;--bad:#ff7a7f;--teal:#2dd4c8}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Baloo 2',system-ui,'Segoe UI',sans-serif;font-size:18px;line-height:1.45}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+.wrap{max-width:560px;margin:0 auto;padding:12px 14px 40px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
+.pill{background:var(--gold);color:var(--onGold);font-weight:800;border-radius:30px;padding:6px 16px}
+.tg{font:inherit;font-size:15px;color:var(--ink);background:transparent;border:2px solid var(--teal);border-radius:30px;padding:4px 12px;cursor:pointer;margin-left:4px}
+.tg.on{background:var(--teal);color:#fff}
+.hero{background:linear-gradient(180deg,#0c1f4a,#1d6fa5);color:#fff;border-radius:24px;padding:22px 16px;text-align:center}
+.hero .boat{font-size:64px;line-height:1}
+.hero h1{margin:6px 0;color:var(--gold);font-size:34px;line-height:1.1}
+.hero p{margin:0;font-size:18px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:14px 16px;margin-top:14px}
+.dash{border-style:dashed}
+h2{margin:0 0 6px;font-size:24px}
+h3{margin:0 0 4px;font-size:20px}
+input{font:inherit;width:100%;box-sizing:border-box;padding:10px 14px;border-radius:14px;border:2px solid var(--teal);background:transparent;color:var(--ink);font-size:20px;text-align:center}
+.btn{font:inherit;font-weight:800;font-size:19px;display:block;width:100%;box-sizing:border-box;margin-top:12px;padding:12px;border:0;border-radius:16px;background:var(--gold);color:var(--onGold);cursor:pointer}
+.btn.alt{background:transparent;color:var(--ink);border:2px solid var(--teal)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.row{display:flex;gap:10px}.row .btn{margin-top:10px}
+.st{display:flex;gap:12px;align-items:center}
+.st .ico{font-size:40px}.st .in{flex:1}
+.mut{color:var(--mut);font-size:15px}
+.stars{letter-spacing:2px;font-size:18px}
+.sm{font-size:16px;padding:8px;margin-top:8px}
+.chip{display:inline-block;background:var(--chip);border-radius:12px;padding:2px 11px;margin:3px 3px 3px 0;font-weight:700}
+.chip.hl{background:var(--hl);outline:2px solid var(--gold)}
+.dots{display:flex;gap:6px;justify-content:center;margin-top:10px}
+.dots i{width:10px;height:10px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--gold)}
+.bar{height:12px;background:var(--chip);border-radius:8px;overflow:hidden}.bar b{display:block;height:100%;background:var(--teal);transition:width .3s}
+.q{font-size:22px;font-weight:700;margin:10px 0}
+.opt{font:inherit;font-weight:700;font-size:22px;display:block;width:100%;margin-top:10px;padding:12px;border-radius:16px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.opt.ok{border-color:var(--good);background:var(--good);color:#fff}.opt.no{border-color:var(--bad);background:var(--bad);color:#fff}
+.fb{border-radius:16px;padding:10px 14px;margin-top:12px;background:var(--chip);font-size:17px}
+.big{font-size:56px;text-align:center}.c{text-align:center}
+.lab{display:flex;gap:10px}.lab input{width:50%}
+.back{font:inherit;background:none;border:0;color:var(--teal);font-weight:800;cursor:pointer;padding:0;font-size:17px}
+sup{font-size:.65em}
+@media (prefers-reduced-motion:reduce){.bar b{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="top"><div class="pill" id="pts">⭐ 0 poin</div><div><button class="tg" id="bm">🎵 Musik</button><button class="tg on" id="bs">🔊 Efek</button></div></div>
+ <div id="app"></div>
+</div>
+<script>
+const app=document.getElementById('app');
+let S={name:'',pts:0,st:{}};
+try{Object.assign(S,JSON.parse(localStorage.getItem('kpkfpb')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('kpkfpb',JSON.stringify(S))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+/* ---------- suara ---------- */
+let mus=false,sfx=true,ac,mt;
+function A(){if(!ac){try{ac=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(ac&&ac.state==='suspended')ac.resume();return ac}
+function tone(f,t,d,v=.15,ty='sine'){const c=A();if(!c)return;const o=c.createOscillator(),g=c.createGain();o.type=ty;o.frequency.value=f;g.gain.setValueAtTime(v,c.currentTime+t);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+t+d);o.connect(g);g.connect(c.destination);o.start(c.currentTime+t);o.stop(c.currentTime+t+d)}
+const fx={ok(){sfx&&[523,659,784].forEach((f,i)=>tone(f,i*.09,.25))},no(){sfx&&tone(160,0,.35,.2,'sawtooth')},win(){sfx&&[523,659,784,1047].forEach((f,i)=>tone(f,i*.13,.45))},tap(){sfx&&tone(700,0,.06,.08)}};
+const pent=[262,294,330,392,440,523];
+document.getElementById('bm').onclick=function(){mus=!mus;this.classList.toggle('on',mus);clearInterval(mt);if(mus){A();mt=setInterval(()=>tone(pent[rnd(0,5)],0,1,.05,'triangle'),550)}};
+document.getElementById('bs').onclick=function(){sfx=!sfx;this.classList.toggle('on',sfx);fx.tap()};
+/* ---------- matematika ---------- */
+const gcd=(a,b)=>b?gcd(b,a%b):a,lcm=(a,b)=>a/gcd(a,b)*b;
+const fac=n=>{const r=[];for(let i=1;i<=n;i++)if(n%i===0)r.push(i);return r};
+const pw=n=>{const m={};let d=2;while(n>1){while(n%d===0){m[d]=(m[d]||0)+1;n/=d}d++}return m};
+const sh=m=>Object.keys(m).map(p=>m[p]>1?`${p}<sup>${m[p]}</sup>`:p).join(' × ')||'1';
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[rnd(0,a.length-1)];
+const shuf=a=>a.map(x=>[Math.random(),x]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
+const ch=(a,h=[])=>a.map(x=>`<span class="chip${h.includes(x)?' hl':''}">${x}</span>`).join('');
+function mk(q,ans,pool,exp){const s=new Set();shuf(pool).forEach(x=>{if(x>0&&x!==ans&&s.size<3)s.add(x)});let k=1;while(s.size<3){const x=ans+k*pick([-1,1]);if(x>0&&x!==ans)s.add(x);k++}return{q,ans,exp,opts:shuf([ans,...s])}}
+function minmax(a,b,mode){const A=pw(a),B=pw(b),r={};Object.keys(A).concat(Object.keys(B)).forEach(p=>{const x=A[p]||0,y=B[p]||0,e=mode?Math.max(x,y):Math.min(x,y);if(e)r[p]=e});return r}
+function coprimePair(){let x,y;do{x=rnd(2,8);y=rnd(2,8)}while(x===y||gcd(x,y)!==1);return[x,y]}
+const G={
+faktor(){const n=pick([12,16,18,20,24,28,30,36,40,48]),f=fac(n),ans=pick(f.filter(x=>x>1&&x<n)),w=[];for(let i=2;i<n;i++)if(n%i)w.push(i);
+ return mk(`Manakah yang merupakan faktor dari ${n}?`,ans,w,`Faktor dari ${n}: ${f.join(', ')}. Bilangan ${ans} membagi ${n} tanpa sisa.`)},
+kelipatan(){const k=rnd(3,9),ans=k*rnd(4,9),w=[ans+1,ans-1,ans+2,ans-2,ans+k+1,ans-k-1].filter(x=>x%k);
+ return mk(`Manakah yang merupakan kelipatan ${k}?`,ans,w,`Kelipatan ${k}: ${k}, ${2*k}, ${3*k}, ${4*k}, … ${ans} = ${k} × ${ans/k}.`)},
+fpb(){const[x,y]=coprimePair(),g=rnd(2,9),a=g*x,b=g*y;
+ return mk(`Berapa FPB dari ${a} dan ${b}?`,g,[g+1,g+2,g*2,g-1,lcm(a,b),Math.abs(a-b)],`Faktor ${a}: ${fac(a).join(', ')}. Faktor ${b}: ${fac(b).join(', ')}. Faktor sama terbesar = ${g}. (Cara prima: ${a} = ${sh(pw(a))}, ${b} = ${sh(pw(b))}, ambil pangkat terkecil → ${sh(minmax(a,b,0))} = ${g})`)},
+kpk(){let a,b;do{a=rnd(2,12);b=rnd(2,12)}while(a===b);const l=lcm(a,b);
+ return mk(`Berapa KPK dari ${a} dan ${b}?`,l,[a*b,gcd(a,b)+1,l+a,l+b,l*2,Math.max(a,b)],`${a} = ${sh(pw(a))}, ${b} = ${sh(pw(b))}. Ambil pangkat terbesar → ${sh(minmax(a,b,1))} = ${l}.`)},
+cF(){const[x,y]=coprimePair(),g=rnd(2,8),a=g*x,b=g*y;
+ const t=pick([
+ [`Ibu punya ${a} permen dan ${b} cokelat. Semuanya dibagi ke kantong sebanyak-banyaknya dengan isi sama. Berapa kantong yang terbentuk?`,'Kata kunci: "sebanyak-banyaknya" → FPB.'],
+ [`Pita merah ${a} cm dan pita biru ${b} cm dipotong menjadi bagian sama panjang, selama mungkin. Berapa cm panjang tiap potongan?`,'Kata kunci: "sama panjang, selama mungkin" → FPB.'],
+ [`Ada ${a} apel dan ${b} jeruk untuk dibuat parsel buah yang isinya sama. Paling banyak, berapa parsel yang bisa dibuat?`,'Kata kunci: "paling banyak, isi sama" → FPB.']]);
+ return mk(t[0],g,[g+1,g*2,g-1,lcm(a,b),g+2],`${t[1]} FPB ${a} dan ${b} = ${g}.`)},
+cK(){let a,b;do{a=rnd(2,10);b=rnd(3,12)}while(a===b);const l=lcm(a,b);
+ const t=pick([
+ [`Lampu merah menyala tiap ${a} detik dan lampu biru tiap ${b} detik. Keduanya menyala bersamaan sekarang. Setelah berapa detik keduanya menyala bersamaan lagi?`,'Kata kunci: "bersamaan lagi" → KPK.'],
+ [`Ani berenang tiap ${a} hari dan Budi tiap ${b} hari. Hari ini mereka berenang bersama. Berapa hari lagi mereka berenang bersama lagi?`,'Kata kunci: "bersama lagi" → KPK.'],
+ [`Bus A berangkat tiap ${a} menit dan bus B tiap ${b} menit dari terminal. Jika berangkat bersamaan pukul 06.00, berapa menit lagi mereka berangkat bersamaan?`,'Kata kunci: "berangkat bersamaan lagi" → KPK.']]);
+ return mk(t[0],l,[a*b,l+a,l+b,l*2,gcd(a,b)],`${t[1]} KPK ${a} dan ${b} = ${l}.`)}};
+/* ---------- materi ---------- */
+const M={
+1:[['Apa itu faktor? 🔑',`<p>Faktor adalah bilangan yang <b>habis membagi</b> suatu bilangan (tanpa sisa).</p><p>Faktor dari 12:</p>${ch([1,2,3,4,6,12])}<p class="mut">12 ÷ 1, 12 ÷ 2, 12 ÷ 3, 12 ÷ 4, 12 ÷ 6, 12 ÷ 12 semuanya tanpa sisa.</p>`],
+ ['Apa itu kelipatan? 🧭',`<p>Kelipatan didapat dengan <b>mengalikan</b> bilangan itu dengan 1, 2, 3, dan seterusnya.</p><p>Kelipatan 3:</p>${ch([3,6,9,12,15,18,'…'])}<p class="mut">3×1, 3×2, 3×3, 3×4, ...</p>`],
+ ['Faktor vs kelipatan ⚖️',`<p><b>Faktor</b>: jumlahnya terbatas dan nilainya ≤ bilangan itu.</p><p><b>Kelipatan</b>: jumlahnya tak terbatas dan nilainya ≥ bilangan itu.</p><p>Contoh: 6 adalah faktor dari 12, sedangkan 12 adalah kelipatan dari 6.</p>`]],
+2:[['Apa itu FPB? 🧱',`<p><b>FPB</b> = Faktor Persekutuan Terbesar, yaitu faktor yang dimiliki dua bilangan dan nilainya paling besar.</p>`],
+ ['Cara 1: daftar faktor 📋',`<p>Faktor 12: ${ch([1,2,3,4,6,12],[1,2,3,6])}</p><p>Faktor 18: ${ch([1,2,3,6,9,18],[1,2,3,6])}</p><p>Faktor yang sama: 1, 2, 3, 6. Yang terbesar adalah <b>6</b>, jadi FPB(12, 18) = 6.</p>`],
+ ['Cara 2: faktorisasi prima 🌳',`<p>12 = 2² × 3</p><p>18 = 2 × 3²</p><p>Ambil faktor yang <b>sama</b> dengan <b>pangkat terkecil</b>: 2 × 3 = <b>6</b>.</p>`],
+ ['Kapan memakai FPB? 🎯',`<p>Cari kata kunci: <b>dibagi sama banyak</b>, <b>sebanyak-banyaknya</b>, <b>terbesar</b>, <b>terpanjang</b>.</p><p>Contoh: membagi 12 permen dan 18 cokelat ke kantong sebanyak-banyaknya, hasilnya 6 kantong.</p>`]],
+3:[['Apa itu KPK? ⚓',`<p><b>KPK</b> = Kelipatan Persekutuan Terkecil, yaitu kelipatan yang sama dari dua bilangan dan nilainya paling kecil.</p>`],
+ ['Cara 1: daftar kelipatan 📋',`<p>Kelipatan 4: ${ch([4,8,12,16,20,24],[12,24])}</p><p>Kelipatan 6: ${ch([6,12,18,24,30],[12,24])}</p><p>Kelipatan yang sama: 12, 24, … Yang terkecil adalah <b>12</b>, jadi KPK(4, 6) = 12.</p>`],
+ ['Cara 2: faktorisasi prima 🌳',`<p>4 = 2²</p><p>6 = 2 × 3</p><p>Ambil <b>semua</b> faktor dengan <b>pangkat terbesar</b>: 2² × 3 = <b>12</b>.</p>`],
+ ['Rumus ajaib ✨',`<p><b>KPK × FPB = bilangan pertama × bilangan kedua</b></p><p>Cek 4 dan 6: FPB = 2 dan KPK = 12. Maka 2 × 12 = 24 = 4 × 6 ✔</p><p class="mut">Kalau FPB sudah diketahui, KPK = (a × b) ÷ FPB.</p>`]],
+4:[['Kata kunci FPB 🍬',`<p>Bagi, potong, atau kelompokkan jadi bagian yang <b>sama</b>:</p>${ch(['sebanyak-banyaknya','terbesar','terpanjang','isi sama'])}`],
+ ['Kata kunci KPK 💡',`<p>Kejadian yang <b>berulang</b> dan bertemu lagi:</p>${ch(['bersamaan lagi','bertemu lagi','paling cepat','paling sedikit'])}`],
+ ['Langkah menjawab 🧭',`<p>1. Baca soal pelan-pelan.</p><p>2. Temukan kata kuncinya.</p><p>3. Pilih FPB atau KPK.</p><p>4. Hitung dengan salah satu cara.</p><p>5. Periksa: apakah masuk akal?</p>`]]};
+const L=[
+{id:1,ico:'🔑',n:'Pulau Faktor',d:'Faktor dan kelipatan',g:['faktor','kelipatan'],c:5},
+{id:2,ico:'🧱',n:'Pulau FPB',d:'Faktor Persekutuan Terbesar',g:['fpb'],c:5},
+{id:3,ico:'⚓',n:'Pulau KPK',d:'Kelipatan Persekutuan Terkecil',g:['kpk'],c:5},
+{id:4,ico:'📜',n:'Pulau Cerita',d:'Soal cerita FPB dan KPK',g:['cF','cK'],c:5},
+{id:5,ico:'⛈️',n:'Badai Akhir',d:'Tantangan campuran, 8 soal',g:['faktor','fpb','kpk','cF','cK'],c:8}];
+const stars=i=>S.st[i]||0;
+const unlocked=i=>i===1||(i<5?stars(i-1)>0:[1,2,3,4].every(k=>stars(k)>0));
+const sd=n=>'★'.repeat(n)+'☆'.repeat(3-n);
+function upd(){document.getElementById('pts').textContent='⭐ '+S.pts+' poin';save()}
+/* ---------- layar ---------- */
+function welcome(){app.innerHTML=`<div class="hero"><div>✨ ⭐ 🌙 ⭐ ✨</div><div class="boat">⛵</div><h1>Petualangan KPK & FPB</h1><p>Game edukasi bajak laut: belajar faktor, kelipatan, FPB, dan KPK. Cocok untuk kelas 4–6 SD.</p></div>
+<div class="card dash"><h3>Selamat datang, calon kapten! 👋</h3><div class="mut">Siapa namamu?</div><div style="margin-top:8px"><input id="nm" maxlength="20" placeholder="Tulis namamu di sini" autocomplete="off"></div></div>
+<button class="btn" id="go">⚓ Naik ke Kapal</button><p class="c mut">Nyalakan suara untuk pengalaman terbaik 🎵</p>`;
+ const go=()=>{const v=document.getElementById('nm').value.trim();if(!v){document.getElementById('nm').focus();return}S.name=v;upd();fx.ok();home()};
+ document.getElementById('go').onclick=go;document.getElementById('nm').onkeydown=e=>{if(e.key==='Enter')go()}}
+function home(){const tot=[1,2,3,4,5].reduce((a,i)=>a+stars(i),0);
+ app.innerHTML=`<div class="card" style="margin-top:0"><h2>Ahoy, Kapten ${esc(S.name)}! 🏴‍☠️</h2><div class="mut">Selesaikan semua pulau untuk jadi Kapten Bilangan. Bintang terkumpul: ${tot}/15</div></div>`+
+ L.map(l=>{const u=unlocked(l.id);return`<div class="card" style="${u?'':'opacity:.55'}"><div class="st"><div class="ico">${u?l.ico:'🔒'}</div><div class="in"><h3>${l.n}</h3><div class="mut">${l.d}</div><div class="stars" style="color:var(--gold)">${sd(stars(l.id))}</div></div></div>
+ <div class="row">${l.id<5?`<button class="btn alt sm" onclick="learn(${l.id},0)">📖 Belajar</button>`:''}<button class="btn sm" ${u?'':'disabled'} onclick="quiz(${l.id})">🎮 Main</button></div>${u?'':'<div class="mut c">Selesaikan pulau sebelumnya (minimal 1 bintang).</div>'}</div>`}).join('')+
+ `<div class="card"><div class="st"><div class="ico">🧪</div><div class="in"><h3>Lab Ajaib</h3><div class="mut">Masukkan dua bilangan, lihat FPB dan KPK langkah demi langkah.</div></div></div><button class="btn alt sm" onclick="lab()">Buka Lab</button></div>
+ <button class="back" style="margin-top:16px" onclick="if(confirm('Hapus semua progres dan mulai dari awal?')){S={name:'',pts:0,st:{}};upd();welcome()}">Ulangi dari awal</button>`;
+ window.scrollTo(0,0)}
+function learn(id,i){const l=L[id-1],s=M[id],p=s[i];
+ app.innerHTML=`<button class="back" onclick="home()">← Peta</button><div class="card"><div class="mut">${l.n} · materi ${i+1}/${s.length}</div><h2>${p[0]}</h2><div>${p[1]}</div><div class="dots">${s.map((_,k)=>`<i class="${k===i?'on':''}"></i>`).join('')}</div></div>
+ <div class="row">${i>0?`<button class="btn alt" onclick="learn(${id},${i-1})">Kembali</button>`:''}${i<s.length-1?`<button class="btn" onclick="fx.tap();learn(${id},${i+1})">Lanjut</button>`:`<button class="btn" onclick="fx.ok();quiz(${id})">Mulai Kuis 🎮</button>`}</div>`;window.scrollTo(0,0)}
+let Q;
+function quiz(id){const l=L[id-1];Q={id,i:0,ok:0,streak:0,qs:Array.from({length:l.c},()=>G[pick(l.g)]()),done:false};ask()}
+function ask(){const l=L[Q.id-1],q=Q.qs[Q.i];Q.done=false;
+ app.innerHTML=`<button class="back" onclick="home()">← Peta</button><div class="card"><div class="mut">${l.n} · soal ${Q.i+1}/${l.c} · 🔥 ${Q.streak}</div><div class="bar"><b style="width:${Q.i/l.c*100}%"></b></div><div class="q">${q.q}</div>${q.opts.map((o,k)=>`<button class="opt" onclick="pickAns(${k})">${o}</button>`).join('')}<div id="fb"></div></div>`;window.scrollTo(0,0)}
+function pickAns(k){if(Q.done)return;Q.done=true;const q=Q.qs[Q.i],bs=document.querySelectorAll('.opt'),right=q.opts[k]===q.ans;
+ bs.forEach((b,j)=>{if(q.opts[j]===q.ans)b.classList.add('ok');else if(j===k)b.classList.add('no')});
+ let msg;if(right){Q.ok++;Q.streak++;const b=Q.streak>=3?5:0;S.pts+=10+b;fx.ok();msg=`🎉 Benar! +${10+b} poin${b?' (bonus beruntun!)':''}`}else{Q.streak=0;fx.no();msg='🌊 Belum tepat, tidak apa-apa!'}
+ upd();const last=Q.i===Q.qs.length-1;
+ document.getElementById('fb').innerHTML=`<div class="fb"><b>${msg}</b><br>${q.exp}</div><button class="btn" onclick="${last?'finish()':'Q.i++;ask()'}">${last?'Lihat hasil 🏁':'Soal berikutnya'}</button>`}
+function finish(){const l=L[Q.id-1],r=Q.ok/l.c,n=r>=.9?3:r>=.7?2:r>=.5?1:0;if(n>stars(Q.id))S.st[Q.id]=n;if(n>0){S.pts+=n*10}upd();n?fx.win():fx.no();
+ const msg=n===3?'Luar biasa, Kapten!':n===2?'Hebat, hampir sempurna!':n===1?'Bagus, kamu lolos!':'Ayo coba lagi, pelajari materinya dulu.';
+ app.innerHTML=`<div class="card c"><div class="big">${n?'🏆':'⚓'}</div><h2>${msg}</h2><div class="stars" style="color:var(--gold);font-size:34px">${sd(n)}</div><p>Benar ${Q.ok} dari ${l.c} soal.${n?` Bonus +${n*10} poin.`:''}</p>
+ ${Q.id===5&&n?'<p><b>🎖️ Kamu resmi jadi Kapten Bilangan!</b></p>':''}
+ <button class="btn" onclick="quiz(${Q.id})">Main lagi 🔁</button>${Q.id<5&&n&&Q.id<4?`<button class="btn alt" onclick="learn(${Q.id+1},0)">Ke pulau berikutnya</button>`:''}${Q.id===4&&n?'<button class="btn alt" onclick="quiz(5)">Hadapi Badai Akhir ⛈️</button>':''}<button class="btn alt" onclick="${n?'home()':`learn(${Math.min(Q.id,4)},0)`}">${n?'Kembali ke peta':'Buka materi'}</button></div>`;window.scrollTo(0,0)}
+function lab(){app.innerHTML=`<button class="back" onclick="home()">← Peta</button><div class="card"><h2>🧪 Lab Ajaib</h2><div class="mut">Masukkan dua bilangan (1–200).</div><div class="lab" style="margin-top:8px"><input id="la" type="number" inputmode="numeric" min="1" max="200" value="12"><input id="lb" type="number" inputmode="numeric" min="1" max="200" value="18"></div></div><div id="lr"></div>`;
+ const run=()=>{const a=Math.floor(+document.getElementById('la').value),b=Math.floor(+document.getElementById('lb').value),o=document.getElementById('lr');
+ if(!(a>=1&&a<=200&&b>=1&&b<=200)){o.innerHTML='<div class="card mut">Isi dua bilangan bulat antara 1 dan 200.</div>';return}
+ const fa=fac(a),fb=fac(b),com=fa.filter(x=>fb.includes(x)),g=gcd(a,b),l=lcm(a,b);
+ o.innerHTML=`<div class="card"><b>Faktor ${a}:</b><br>${ch(fa,com)}<br><b>Faktor ${b}:</b><br>${ch(fb,com)}<p>Faktor sama (kuning): ${com.join(', ')}. Yang terbesar: <b>${g}</b>.</p></div>
+ <div class="card"><b>Faktorisasi prima</b><p>${a} = ${sh(pw(a))}<br>${b} = ${sh(pw(b))}</p><p>FPB: pangkat terkecil → ${sh(minmax(a,b,0))} = <b>${g}</b><br>KPK: pangkat terbesar → ${sh(minmax(a,b,1))} = <b>${l}</b></p></div>
+ <div class="card c"><div class="row" style="justify-content:center"><div><div class="mut">FPB</div><div class="big">${g}</div></div><div style="width:30px"></div><div><div class="mut">KPK</div><div class="big">${l}</div></div></div><div class="mut">Cek: ${g} × ${l} = ${g*l} = ${a} × ${b} ✔</div></div>`};
+ document.getElementById('la').oninput=run;document.getElementById('lb').oninput=run;run()}
+upd();S.name?home():welcome();
+</script>
+</body>
+</html>
